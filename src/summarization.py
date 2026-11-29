@@ -14,7 +14,7 @@ def summarization_func(text_input,pipeline_instance):
         add_special_tokens=False
     ))
     
-    max_token = max(1, int(token * 0.5))
+    max_token = max(1, int(token * 0.6))
 
     output = pipeline_instance(
         text_input,
