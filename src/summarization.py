@@ -20,7 +20,7 @@ def summarization_func(text_input,pipeline_instance):
         text_input,
         max_new_tokens=max_token,
         do_sample=True,
-        num_beams=5,
+        num_beams=4,
         length_penalty=0.7,
         repetition_penalty=1.2,
     )
