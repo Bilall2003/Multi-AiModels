@@ -25,7 +25,7 @@ def summarization_func(text_input,pipeline_instance):
         repetition_penalty=1.2,
     )
 
-    return max_token,output[0]["summary_text"]
+    return output[0]["summary_text"]
 
 
 if __name__ == "__main__":
