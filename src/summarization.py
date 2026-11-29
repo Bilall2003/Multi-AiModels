@@ -11,7 +11,7 @@ def summarization_func(text_input,pipeline_instance):
     
     token = len(pipeline_instance.tokenizer.encode(
         text_input,
-        add_special_tokens=False,
+        add_special_tokens=False
     ))
     
     max_token = max(1, int(token * 0.5))
