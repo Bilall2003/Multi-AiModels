@@ -9,13 +9,12 @@ def summarization_func(text_input,pipeline_instance):
     if not text_input or not text_input.strip():
         return ""
     
-    token=len(pipeline_instance.tokenizer.encode(
+    token = len(pipeline_instance.tokenizer.encode(
         text_input,
-        add_special_character=False
-        
+        add_special_tokens=False,
     ))
     
-    max_token=token.max(1,(text_input * 0.5))
+    max_token = max(1, int(token * 0.5))
 
     output = pipeline_instance(
         text_input,
