@@ -207,8 +207,8 @@ placeholder.markdown("""
 <style>
 @keyframes rotateText {
     0%, 30%   { content: "Hold On A second..."; opacity: 1; }
-    33%, 63%  { content: "Initializing AI Models..."; opacity: 1; }
-    66%, 96%  { content: "Wrapping it up..."; opacity: 1; }
+    33%, 50%  { content: "Initializing AI Models..."; opacity: 1; }
+    50%, 70%  { content: "Wrapping it up..."; opacity: 1; }
     100%      { content: "Thanks For your Patience..."; opacity: 1; }
 }
 .rotating-status::after {
@@ -308,11 +308,8 @@ try:
         
         try:
             from textgeneration import low,moderate,high
-            
-            memory_messages=[]
 
             text_input3 = st.chat_input("write here....")
-            memory_messages.append(text_input3)
             
             model_Sel=st.sidebar.radio("Choose model",["Low","Moderate","High"],help="Effort of model.....check more https://academy.claude.com/tutorials/choosing-the-right-effort-level-in-claude-code")
             st.sidebar.info(f"User selected: {model_Sel}")
@@ -361,13 +358,13 @@ try:
 
                     with st.spinner("Thinking...", show_time=True):
 
-                        generation = low(text_input3)
+                        generation = low(st.session_state.message3)
 
                         st.markdown(generation)
 
                 st.session_state.message3.append({
                     "role": "assistant",
-                    "content": generation
+                    "content": generation 
                 })
                 
                 
