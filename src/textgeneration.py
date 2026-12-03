@@ -19,7 +19,7 @@ try:
                         "role": "user",
                         "content": prompt
                     }
-                ],temperature=0.3
+                ],temperature=0.1
             )
         
 
@@ -42,7 +42,7 @@ try:
                     "role": "user",
                     "content": prompt
                 }
-            ],temperature=0.5
+            ],temperature=0.4
         )
 
         return response.choices[0].message.content
@@ -64,7 +64,7 @@ try:
                     "role": "user",
                     "content": prompt
                 }
-            ],temperature=0.7
+            ],temperature=0.8
         )
 
         return response.choices[0].message.content
