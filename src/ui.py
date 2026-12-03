@@ -209,7 +209,7 @@ placeholder.markdown("""
     0%, 30%   { content: "Hold On A second..."; opacity: 1; }
     33%, 63%  { content: "Initializing AI Models..."; opacity: 1; }
     66%, 96%  { content: "Wrapping it up..."; opacity: 1; }
-    100%      { content: "Hold On A second..."; opacity: 1; }
+    100%      { content: "Thanks For your Patience..."; opacity: 1; }
 }
 .rotating-status::after {
     content: "Hold On A second...";
