@@ -3,6 +3,7 @@ from transformers import pipeline,logging
 from summarization import summarization_func
 from sentiment import run_sent_pipeline
 import time
+import numpy as np
 
 # ------------------------------------------------------------------
 # UI ONLY: page config + custom styling (no logic here)
@@ -198,8 +199,31 @@ st.sidebar.markdown(
     '<div class="side-foot">Models stay in memory after the first load, so later requests are faster. Refreshing page will reset or clear history.</div>',
     unsafe_allow_html=True,
 )
-with st.sidebar.status("Initializing AI Models...") as status:
+
+placeholder = st.sidebar.empty()
+
+# Inject smooth rotating text via CSS
+placeholder.markdown("""
+<style>
+@keyframes rotateText {
+    0%, 30%   { content: "Hold On A second..."; opacity: 1; }
+    33%, 63%  { content: "Initializing AI Models..."; opacity: 1; }
+    66%, 96%  { content: "Wrapping it up..."; opacity: 1; }
+    100%      { content: "Hold On A second..."; opacity: 1; }
+}
+.rotating-status::after {
+    content: "Hold On A second...";
+    animation: rotateText 6s infinite;
+    font-weight: 600;
+    color: #4F8BF9;
+}
+</style>
+<div class="rotating-status"></div>
+""", unsafe_allow_html=True)
+
+with st.sidebar.status("Loading...") as status:
     ai_pipelines = load_all_models()
+    placeholder.empty()  # Remove the rotating text once finished
     status.update(label="Models Loaded!", state="complete")
 
 
@@ -269,6 +293,7 @@ try:
             with st.chat_message("user"):
                 st.markdown(text_input2)
             st.session_state.messages2.append({'role': 'user', 'content': text_input2})
+            
             
             with st.chat_message("assistant"):
                 with st.spinner("Analyzing..."):
