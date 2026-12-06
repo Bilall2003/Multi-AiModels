@@ -433,6 +433,16 @@ try:
                             "role": "assistant",
                             "content": generation
                         })
+                
+            st.download_button(
+                label="Save chat",
+                data=st.session_state.message3,
+                file_name="chat_history.md",
+                mime="text/markdown"
+                )
+
+        except Exception as e:
+            st.error(f"Something Went Wrong, Please Try Again.") 
         
         except Exception as e:
             st.error(f"Can't generate response.")  
