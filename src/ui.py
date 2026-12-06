@@ -371,7 +371,7 @@ try:
             elif text_input3 and model_Sel=="Moderate":
 
                 with st.chat_message("user"):
-                    if st.session_state.moderatecount>=st.session_state.total_moderatecounts:
+                    if st.session_state.moderatecount>=st.session_state.total_moderatecount:
                         st.warning("You have reached the maximum number of requests for moderate model. Please wait for a while before making more requests.")
                     else:
                         st.session_state.moderatecount+=1
