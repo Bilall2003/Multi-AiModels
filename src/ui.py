@@ -236,6 +236,22 @@ st.sidebar.markdown(
     unsafe_allow_html=True,
 )
 st.sidebar.caption("Powered By AI")
+
+glow_css = """
+<style>
+.glow-text {
+    font-size: 60px;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: left;
+    text-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff, 0 0 40px #00f3ff;
+}
+</style>
+"""
+
+st.markdown(glow_css, unsafe_allow_html=True)
+st.sidebar.markdown('<p class="glow-text">Model Memory Just launched</p>', unsafe_allow_html=True)
+    
 st.sidebar.divider()
 
 st.sidebar.subheader("Choose Option")
@@ -358,7 +374,7 @@ try:
 
                     with st.spinner("Thinking...", show_time=True):
 
-                        generation = low(text_input3 and st.session_state.message3)
+                        generation = low(st.session_state.message3)
 
                         st.markdown(generation)
 
