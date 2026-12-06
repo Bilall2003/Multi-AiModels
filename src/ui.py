@@ -419,9 +419,9 @@ try:
                         })
         
         except Exception as e:
-            st.error(f"Please Try again Later")  
+            st.error(f"Can't generate response.")  
             
-            with st.expander("More about error"): 
+            with st.expander("See More"): 
                 st.warning(e)         
     else:
         st.info(f"{user_sel} is not available yet.")
