@@ -402,7 +402,7 @@ try:
 
                     with st.spinner("Thinking...", show_time=True):
 
-                        generation = moderate(text_input3)
+                        generation = moderate(st.session_state.message3)
 
                         st.markdown(generation)
 
@@ -425,7 +425,7 @@ try:
             
                             with st.spinner("Thinking...", show_time=True):
             
-                                generation = high(text_input3)
+                                generation = high(st.session_state.message3)
             
                                 st.markdown(generation)
             
