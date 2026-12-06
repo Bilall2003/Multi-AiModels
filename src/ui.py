@@ -419,7 +419,10 @@ try:
                         })
         
         except Exception as e:
-            st.error(f"Please Try again Later")            
+            st.error(f"Please Try again Later")  
+            
+            with st.expander("More about error"): 
+                st.warning(e)         
     else:
         st.info(f"{user_sel} is not available yet.")
 
