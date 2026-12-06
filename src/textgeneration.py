@@ -1,79 +1,31 @@
 import streamlit as st
 from openai import OpenAI
 
+client = OpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key=st.secrets["OPENROUTER_API_KEY"]
+)
 
-try:
+def low(chat_history):
+    response = client.chat.completions.create(
+        model="openrouter/free",
+        messages=chat_history,
+        temperature=0.1
+    )
+    return response.choices[0].message.content
 
-    def low(prompt):
-        
-        client = OpenAI(
-            base_url="https://openrouter.ai/api/v1",
-            api_key=st.secrets["OPENROUTER_API_KEY"]
-        )
-        
-        
-        response = client.chat.completions.create(
-            model="openrouter/free",
-            messages=[
-                    {
-                        "role": "user",
-                        "content": prompt
-                    }
-                ],temperature=0.1
-            )
-        
+def moderate(chat_history):
+    response = client.chat.completions.create(
+        model="openrouter/free",
+        messages=chat_history,
+        temperature=0.4
+    )
+    return response.choices[0].message.content
 
-        return response.choices[0].message.content
-
-    prompt="Enter text"
-    low(prompt)
-        
-    def moderate(prompt):
-        
-        client = OpenAI(
-            base_url="https://openrouter.ai/api/v1",  
-            api_key=st.secrets["OPENROUTER_API_KEY"]
-        )
-        
-        response = client.chat.completions.create(
-            model="openrouter/free",
-            messages=[
-                {
-                    "role": "user",
-                    "content": prompt
-                }
-            ],temperature=0.4
-        )
-
-        return response.choices[0].message.content
-        
-    prompt="Enter text"
-    moderate(prompt)
-        
-    def high(prompt):
-        
-        client = OpenAI(
-            base_url="https://openrouter.ai/api/v1",  
-            api_key=st.secrets["OPENROUTER_API_KEY"]
-        )
-
-        response = client.chat.completions.create(
-            model="openrouter/free",
-            messages=[
-                {
-                    "role": "user",
-                    "content": prompt
-                }
-            ],temperature=0.8
-        )
-
-        return response.choices[0].message.content
-
-    prompt="Enter text"
-    high(prompt)
-
-except Exception as e:
-    
-    st.warning("Something went wrong, but we’ve got you covered.")
-
-
+def high(chat_history):
+    response = client.chat.completions.create(
+        model="openrouter/free",
+        messages=chat_history,
+        temperature=0.8
+    )
+    return response.choices[0].message.content

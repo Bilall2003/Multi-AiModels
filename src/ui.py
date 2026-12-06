@@ -358,7 +358,7 @@ try:
 
                     with st.spinner("Thinking...", show_time=True):
 
-                        generation = low(st.session_state.message3)
+                        generation = low(text_input3 and st.session_state.message3)
 
                         st.markdown(generation)
 
