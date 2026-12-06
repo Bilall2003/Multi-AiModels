@@ -434,11 +434,19 @@ try:
                             "content": generation
                         })
                 
-            st.download_button(
-                label="Save chat",
-                data=st.session_state.message3,
-                file_name="chat_history.md",
-                mime="text/markdown"
+            if st.session_state.message3:
+                
+                chat_md = "\n\n".join(
+                    f"**{m['role'].capitalize()}:** {m['content']}"
+                    for m in st.session_state.message3
+                )
+                
+                st.download_button(
+                    label="Save chat",
+                    data=chat_md,
+                    file_name="chat_history.md",
+                    mime="text/markdown",
+                    help="Download the complete conversation as a Markdown (.md) file for sharing or future reference."
                 )
 
         except Exception as e:
