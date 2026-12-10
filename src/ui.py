@@ -442,7 +442,7 @@ try:
                 )
                 
                 st.download_button(
-                    label="Save chat",
+                    label="Export chat🔼",
                     data=chat_md,
                     file_name="chat_history.md",
                     mime="text/markdown",
