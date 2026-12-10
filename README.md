@@ -23,16 +23,10 @@
 
 The application combines locally loaded Hugging Face pipelines with API-based language model generation.
 
-## Latest Updates
+## Architecture diagram
 
-- Redesigned glass-style interface with animated gradients and a dark theme.
-- Added a sidebar loading status and model-ready indicators.
-- Added selectable text-generation effort levels: Low, Moderate, and High.
-- Added per-session message limits for generation requests.
-- Added persistent chat history within each Streamlit session.
-- Added a **Save chat** button to download conversation history as a Markdown (`.md`) file.
-- Added professional download-button help text and clearer response warnings.
-- Improved sidebar branding and navigation.
+[![Architecture diagram of bilall2003/multi-aimodels](https://gitdiagram.com/bilall2003/multi-aimodels/diagram.png)](https://gitdiagram.com/bilall2003/multi-aimodels?utm_source=readme&utm_medium=picture)
+
 
 ## Features
 
