@@ -248,9 +248,6 @@ glow_css = """
 }
 </style>
 """
-
-st.markdown(glow_css, unsafe_allow_html=True)
-st.sidebar.markdown('<p class="glow-text">Model Memory Just launched</p>', unsafe_allow_html=True)
     
 st.sidebar.divider()
 
@@ -320,7 +317,7 @@ try:
             
     # --- TEXT GENERATION ---
     elif user_sel == "Text-generation":
-    
+        
         
         try:
             from textgeneration import low,moderate,high
@@ -330,6 +327,10 @@ try:
             model_Sel=st.sidebar.radio("Choose model",["Low","Moderate","High"],help="Effort of model.....check more https://pub.towardsai.net/using-claude-code-spending-your-effort-cadb1577339f")
             st.sidebar.info(f"User selected: {model_Sel}")
             st.sidebar.caption(f"Each model has its own message limit...")
+            
+            st.markdown(glow_css, unsafe_allow_html=True)
+            st.sidebar.markdown('<p class="glow-text">Model Memory Just launched</p>', unsafe_allow_html=True)
+                
 
             st.title("Text-Generation",)
             ui_chips(f"{model_Sel} effort")
